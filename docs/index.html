@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calm Chat – Messaging that doesn't overwhelm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("theme") || "light";
+    } catch (error) {}
+    document.documentElement.dataset.theme = savedTheme;
+  </script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="bg-background font-sans text-p text-text selection:bg-highlight selection:text-text">
+ 
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-accent focus:px-6 focus:py-3 focus:text-on-accent">
+    Skip to content
+  </a>
+ 
+  <!-- Nav bar -->
+  <header class="sticky top-0 z-10 bg-background">
+    <nav aria-label="Main" class="flex items-center justify-between gap-4 px-4 py-4 md:px-16">
+ 
+      <!-- Logo -->
+      <a href="index.html" class="rounded-sm text-h5 font-semibold text-text no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text">
+        Calm Chat
+      </a>
+ 
+      <!-- Desktop links (hidden on mobile, like the Figma mobile frame) -->
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="#features" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+        <li><a href="#how-it-works" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+        <li><a href="#accessibility" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+        <li><a href="#faq" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+        <li>
+          <button type="button" data-theme-toggle aria-pressed="false"
+            class="cursor-pointer rounded-md px-1 py-3 text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+            Dark mode
+          </button>
+        </li>
+      </ul>
+ 
+      <div class="flex items-center gap-2">
+        <!-- Primary button: default / hover / focus states from the Figma Button component -->
+        <a href="#download"
+          class="inline-block rounded-lg bg-accent px-6 py-3 text-label font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">
+          Download
+        </a>
+ 
+        <!-- Mobile menu: keeps the links reachable on small screens -->
+        <details class="relative md:hidden">
+          <summary class="flex size-12 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-text [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+          </summary>
+          <ul class="absolute right-0 mt-2 flex w-56 flex-col rounded-xl border border-border bg-background p-2">
+            <li><a href="#features" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+            <li><a href="#how-it-works" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+            <li><a href="#accessibility" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+            <li><a href="#faq" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+            <li>
+              <button type="button" data-theme-toggle aria-pressed="false"
+                class="w-full cursor-pointer rounded-md px-4 py-3 text-left text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+                Dark mode
+              </button>
+            </li>
+          </ul>
+        </details>
+      </div>
+ 
+    </nav>
+  </header>
+ 
+  <main id="main">
+    <!-- Hero and the rest of the page go here -->
+  </main>
+ 
+  <script src="assets/theme.js"></script>
+</body>
+</html>
