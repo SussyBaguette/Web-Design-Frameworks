@@ -10,7 +10,10 @@
   <script>
     let savedTheme = "light";
     try {
-      savedTheme = localStorage.getItem("theme") || "light";
+      savedTheme =
+        new URLSearchParams(location.search).get("theme") ||
+        localStorage.getItem("theme") ||
+        "light";
     } catch (error) {}
     document.documentElement.dataset.theme = savedTheme;
   </script>
@@ -31,12 +34,13 @@
         Calm Chat
       </a>
  
-      <!-- Desktop links (hidden on mobile, like the Figma mobile frame) -->
+      <!-- Desktop links -->
       <ul class="hidden items-center gap-8 md:flex">
         <li><a href="#features" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
-        <li><a href="#how-it-works" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+        <li><a href="how-it-works.html" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
         <li><a href="#accessibility" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
         <li><a href="#faq" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+        <li><a href="process.html" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
         <li>
           <button type="button" data-theme-toggle aria-pressed="false"
             class="cursor-pointer rounded-md px-1 py-3 text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
@@ -46,13 +50,13 @@
       </ul>
  
       <div class="flex items-center gap-2">
-        <!-- Primary button: default / hover / focus states from the Figma Button component -->
+        <!-- Download button -->
         <a href="#download"
           class="inline-block rounded-lg bg-accent px-6 py-3 text-label font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">
           Download
         </a>
  
-        <!-- Mobile menu: keeps the links reachable on small screens -->
+        <!-- Mobile menu -->
         <details class="relative md:hidden">
           <summary class="flex size-12 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-text [&::-webkit-details-marker]:hidden" aria-label="Menu">
             <span class="block h-0.5 w-6 bg-text"></span>
@@ -61,9 +65,10 @@
           </summary>
           <ul class="absolute right-0 mt-2 flex w-56 flex-col rounded-xl border border-border bg-background p-2">
             <li><a href="#features" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
-            <li><a href="#how-it-works" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+            <li><a href="how-it-works.html" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
             <li><a href="#accessibility" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
             <li><a href="#faq" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+            <li><a href="process.html" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
             <li>
               <button type="button" data-theme-toggle aria-pressed="false"
                 class="w-full cursor-pointer rounded-md px-4 py-3 text-left text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
@@ -78,9 +83,536 @@
   </header>
  
   <main id="main">
-    <!-- Hero and the rest of the page go here -->
+    <!-- Hero -->
+    <section aria-labelledby="hero-heading">
+      <div
+        class="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 pt-14 pb-16 md:min-h-[548px] md:flex-row md:items-center md:justify-between md:gap-10 md:p-16"
+      >
+        <div class="flex max-w-[640px] flex-col items-start gap-6">
+          <p class="text-label font-medium text-accent uppercase">
+            A calmer messaging app
+          </p>
+          <h1
+            id="hero-heading"
+            class="text-h1 font-bold"
+          >
+            Messaging that doesn’t overwhelm
+          </h1>
+          <p class="max-w-[600px] text-h6 font-medium">
+            It opens on your chats, keeps your messages and labels every
+            button. Made with people who have ADHD and autism.
+          </p>
+          <a
+            href="#how-it-works"
+            class="text-label font-medium text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+            >See how it works →</a
+          >
+        </div>
+        <img
+          src="images/hero-friends.png"
+          alt="Five friends laughing together on a sofa while looking at their phones"
+          width="470"
+          height="420"
+          class="w-full max-w-[470px] shrink-0"
+        />
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section
+      id="how-it-works"
+      aria-labelledby="preview-heading"
+      class="scroll-mt-20 bg-tint"
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-6 pt-14 pb-12 md:flex-row md:items-center md:justify-center md:gap-12 md:px-16 md:pt-[69px] md:pb-0"
+      >
+        <!-- Steps -->
+        <ol class="flex flex-col pl-2 md:w-[211px] md:pl-0">
+          <li class="flex h-[51px] items-center gap-6 font-bold">
+            <span
+              class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-accent font-bold text-black"
+              aria-hidden="true"
+              >1</span
+            >
+            Homepage
+          </li>
+          <li class="flex h-[51px] items-center gap-6 font-medium">
+            <span
+              class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-accent-light font-bold text-black"
+              aria-hidden="true"
+              >2</span
+            >
+            Inside a chat
+          </li>
+          <li class="flex h-[51px] items-center gap-6 font-medium">
+            <span
+              class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-accent-light font-bold text-black"
+              aria-hidden="true"
+              >3</span
+            >
+            Pinning a message
+          </li>
+          <li class="flex h-[51px] items-center gap-6 font-medium">
+            <span
+              class="flex size-[31px] shrink-0 items-center justify-center rounded-full bg-accent-light font-bold text-black"
+              aria-hidden="true"
+              >4</span
+            >
+            Setting a reminder
+          </li>
+        </ol>
+
+        <!-- Phone mock-up -->
+        <div
+          role="img"
+          aria-label="Calm Chat's chat list, with a pinned class message at the top and three recent chats underneath"
+          class="flex w-full flex-col gap-3 overflow-hidden rounded-t-3xl border border-b-0 border-border bg-background px-4 pt-6 pb-0 md:w-[335px] md:self-end"
+        >
+          <div class="flex items-start justify-between leading-[1.3]">
+            <span class="text-h5 font-semibold">Chats</span>
+            <span class="font-medium text-accent">+ New chat</span>
+          </div>
+          <div
+            class="rounded-xl border border-border p-3 text-center leading-normal"
+          >
+            Search messages
+          </div>
+          <div class="flex flex-col gap-1 rounded-xl bg-highlight p-3">
+            <span class="text-small">PINNED · Class group</span>
+            <span class="text-label font-medium">Lab moved to room B12</span>
+          </div>
+          <span class="text-label font-medium">Recent</span>
+          <div class="flex items-center gap-3">
+            <img
+              src="images/avatar-class-group.png"
+              alt=""
+              width="40"
+              height="40"
+              class="size-10 rounded-full"
+            />
+            <div class="flex w-[162px] flex-col gap-1">
+              <span class="text-label font-medium">Class group</span>
+              <span class="text-small">Ciara: see you in B12 at 10</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <img
+              src="images/avatar-mam.png"
+              alt=""
+              width="40"
+              height="40"
+              class="size-10 rounded-full"
+            />
+            <div class="flex w-[162px] flex-col gap-1">
+              <span class="text-label font-medium">Mam</span>
+              <span class="text-small">Did you get the bus ok?</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <img
+              src="images/avatar-gamesoc.png"
+              alt=""
+              width="40"
+              height="40"
+              class="size-10 rounded-full"
+            />
+            <div class="flex w-[162px] flex-col gap-1">
+              <span class="text-label font-medium">Gamesoc</span>
+              <span class="text-small">Tournament moved to Friday</span>
+            </div>
+          </div>
+          <div
+            class="flex items-center justify-between px-4 py-3 text-label font-medium"
+          >
+            <span>Chats</span>
+            <span>Pinned</span>
+            <span>Settings</span>
+          </div>
+        </div>
+
+        <!-- Text + button -->
+        <div id="download" class="flex flex-col items-start gap-8 md:w-[345px]">
+          <div class="flex flex-col gap-4">
+            <h2 id="preview-heading" class="text-h4 font-bold">
+              Calm Chat Home page
+            </h2>
+            <p class="max-w-[304px] leading-[1.15] font-medium">
+              Our app is designed to make chatting more accessible while
+              keeping the style you’re used to.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="inline-block rounded-lg bg-accent px-6 py-3 text-label font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text"
+            >Download free</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section
+      id="features"
+      aria-labelledby="features-heading"
+      class="scroll-mt-20"
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-6 pt-16 pb-16 md:px-16"
+      >
+        <h2 id="features-heading" class="text-h2 font-bold">
+          Built to feel calm
+        </h2>
+        <p class="text-h6 font-medium">
+          Designed with people who have ADHD and autism.
+        </p>
+
+        <ul class="mt-6 grid grid-cols-1 gap-6 md:mt-0 md:grid-cols-3">
+          <li
+            class="flex flex-col items-start gap-3 rounded-2xl bg-highlight p-6"
+          >
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Quiet notifications</span
+            >
+            <h3 class="text-h5 font-semibold">You choose what pings you</h3>
+            <p class="text-small">
+              Messages only, or nothing at all while you focus. No streaks.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on quiet notifications →</a
+            >
+          </li>
+          <li class="flex flex-col items-start gap-3 rounded-2xl bg-sky p-6">
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Labelled icons</span
+            >
+            <h3 class="text-h5 font-semibold">Every button is labelled</h3>
+            <p class="text-small">
+              Icons always have words next to them, and they stay in the same
+              place.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on labelled icons →</a
+            >
+          </li>
+          <li class="flex flex-col items-start gap-3 rounded-2xl bg-sage p-6">
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Keeps messages</span
+            >
+            <h3 class="text-h5 font-semibold">Messages that stay</h3>
+            <p class="text-small">
+              Nothing disappears unless you turn it on. Pin the important ones
+              so they are easy to find.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on messages that stay →</a
+            >
+          </li>
+          <li
+            class="mt-6 flex flex-col items-start gap-3 rounded-2xl bg-highlight p-6 md:mt-0"
+          >
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Pinned messages</span
+            >
+            <h3 class="text-h5 font-semibold">Pin what matters</h3>
+            <p class="text-small">
+              Keep important messages at the top so you never have to scroll
+              to find them.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on pinned messages →</a
+            >
+          </li>
+          <li class="flex flex-col items-start gap-3 rounded-2xl bg-sky p-6">
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Make it yours</span
+            >
+            <h3 class="text-h5 font-semibold">Customise chats your way</h3>
+            <p class="text-small">
+              Pick your colours, text size and layout so Calm Chat feels
+              comfortable for you.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on make it yours →</a
+            >
+          </li>
+          <li class="flex flex-col items-start gap-3 rounded-2xl bg-sage p-6">
+            <span
+              class="rounded-full bg-background px-3 py-1 text-small"
+              >Gentle reminders</span
+            >
+            <h3 class="text-h5 font-semibold">Set reminders in the app</h3>
+            <p class="text-small">
+              Get a gentle nudge to reply later, so nothing slips through the
+              cracks.
+            </p>
+            <a href="#" class="text-label font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+              >More on gentle reminders →</a
+            >
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section aria-labelledby="users-heading" class="overflow-hidden bg-tint">
+      <div
+        class="relative mx-auto flex max-w-7xl flex-col gap-8 px-6 py-16 md:px-16 md:py-24"
+      >
+        <h2
+          id="users-heading"
+          class="max-w-[280px] text-[2.5rem] leading-[1.15] font-black tracking-[-0.02em] md:max-w-none md:text-[3.5rem]"
+        >
+          A word from our users
+        </h2>
+        <img
+          src="images/star-yellow.svg"
+          alt=""
+          width="111"
+          height="109"
+          class="absolute top-12 right-6 w-14 -rotate-15 md:top-[115px] md:right-[52px] md:w-[111px]"
+        />
+
+        <div
+          class="grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-8"
+        >
+          <!-- Sarah -->
+          <div class="relative">
+            <figure
+              class="flex flex-col gap-6 rounded-[28px] bg-background px-6 py-16 md:-rotate-3 md:px-14"
+            >
+              <div class="flex flex-col items-start md:items-end">
+                <img
+                  src="images/sarah.jpg"
+                  alt="Sarah, smiling, holding a notebook with headphones round her neck"
+                  width="284"
+                  height="258"
+                  class="-mb-11 h-[258px] w-[284px] max-w-full rounded-[48px] object-cover"
+                />
+                <blockquote class="w-full pt-7 font-bold">
+                  <span
+                    aria-hidden="true"
+                    class="-mb-16 block h-[138px] text-[8rem] leading-[1.1] text-quote"
+                    >“</span
+                  >
+                  <p class="text-[3.815rem] leading-[1.1]">
+                    This has literally changed my life!
+                    <span class="block">-Sarah</span>
+                  </p>
+                </blockquote>
+              </div>
+              <p class="text-2xl leading-[1.4] font-medium">
+                Group chats used to bury me in notifications. With Calm Chat I
+                choose who can ping me, and pinned messages mean I never lose
+                the important stuff. I actually reply to people on time now.
+              </p>
+            </figure>
+            <img
+              src="images/star-pink.svg"
+              alt=""
+              width="111"
+              height="109"
+              class="absolute -top-10 -right-3 w-14 rotate-20 md:top-auto md:right-auto md:bottom-[20%] md:-left-16 md:w-[111px]"
+            />
+          </div>
+
+          <!-- Jamie -->
+          <figure
+            class="flex flex-col gap-6 rounded-[28px] bg-highlight px-6 py-16 md:rotate-3 md:px-14"
+          >
+            <div class="flex flex-col items-start md:items-end">
+              <img
+                src="images/jamie.jpg"
+                alt="Jamie, smiling, in a backwards cap at sunset"
+                width="284"
+                height="258"
+                class="-mb-11 h-[258px] w-[284px] max-w-full rounded-[48px] object-cover"
+              />
+              <blockquote class="w-full pt-7 font-bold">
+                <span
+                  aria-hidden="true"
+                  class="-mb-16 block h-[138px] text-[8rem] leading-[1.1] text-quote"
+                  >“</span
+                >
+                <p class="text-[3.815rem] leading-[1.1] text-plum">
+                  Finally, a chat app that gets me!
+                  <span class="whitespace-nowrap">-Jamie</span>
+                </p>
+              </blockquote>
+            </div>
+            <p class="text-2xl leading-[1.4] font-medium text-plum-soft">
+              I used to dread opening my messages. Now I only get pinged for
+              what actually matters, and every button tells me exactly what
+              it does. Calm Chat finally feels like it was made for how my
+              brain works.
+            </p>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes -->
+    <section
+      id="accessibility"
+      aria-labelledby="outcomes-heading"
+      class="scroll-mt-20"
+    >
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-6 pt-16 pb-8 md:px-16 md:pb-16"
+      >
+        <h2 id="outcomes-heading" class="text-h2 font-bold">
+          Example outcomes
+        </h2>
+        <p class="text-h6 font-medium">
+          Illustrative placeholder figures for this prototype, not real
+          results.
+        </p>
+
+        <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li
+            class="relative flex flex-col items-center gap-3 rounded-2xl bg-lilac p-6 text-center"
+          >
+            <p class="text-stat font-extrabold text-stat-purple">60%</p>
+            <p class="text-small">
+              Testers chose who could ping them and got far fewer alerts each
+              day.
+            </p>
+            <p class="text-small opacity-60">
+              Example figure, not real test data
+            </p>
+            <img src="images/dot-teal.svg" alt="" width="25" height="26" class="absolute top-6 right-[47px]" />
+            <img src="images/star-small.svg" alt="" width="27" height="25" class="absolute top-[92px] left-[50px]" />
+          </li>
+          <li
+            class="relative flex flex-col items-center gap-3 rounded-2xl bg-lilac p-6 text-center"
+          >
+            <p class="text-stat font-extrabold text-stat-teal">2x</p>
+            <p class="text-small">
+              Clear labels and pinned messages helped testers reply twice as
+              fast.
+            </p>
+            <p class="text-small opacity-60">
+              Example figure, not real test data
+            </p>
+            <img src="images/dot-teal.svg" alt="" width="25" height="26" class="absolute top-6 right-[47px]" />
+            <img src="images/star-small.svg" alt="" width="27" height="25" class="absolute top-[92px] left-[50px]" />
+          </li>
+          <li
+            class="relative flex flex-col items-center gap-3 rounded-2xl bg-lilac p-6 text-center"
+          >
+            <p class="text-stat font-extrabold text-stat-coral">9/10</p>
+            <p class="text-small">
+              9 in 10 testers said messaging felt calmer than their old app.
+            </p>
+            <p class="text-small opacity-60">
+              Example figure, not real test data
+            </p>
+            <img src="images/dot-teal.svg" alt="" width="25" height="26" class="absolute top-6 right-[47px]" />
+            <img src="images/star-small.svg" alt="" width="27" height="25" class="absolute top-[92px] left-[50px]" />
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-heading" class="scroll-mt-20">
+      <div
+        class="mx-auto flex max-w-7xl flex-col gap-6 px-6 pt-16 pb-16 md:px-16 md:pb-24"
+      >
+        <h2 id="faq-heading" class="text-h2 font-bold">
+          Frequently asked questions
+        </h2>
+        <p class="text-h6 font-medium">
+          Everything you need to know before you download Calm Chat.
+        </p>
+
+        <dl class="flex flex-col gap-6 text-h6">
+          <div class="rounded-[20px] bg-lilac px-7 py-[22px]">
+            <dt class="font-bold">What is Calm Chat?</dt>
+            <dd class="font-medium">
+              A messaging app that cuts the noise: you choose what pings you,
+              every button is labelled, and messages stay where you left them.
+            </dd>
+          </div>
+          <div class="rounded-[20px] bg-lilac px-7 py-[22px]">
+            <dt class="font-bold">
+              Is Calm Chat only for people with ADHD or autism?
+            </dt>
+            <dd class="font-medium">
+              It was designed with ADHD and autistic people, but anyone who
+              wants calmer messaging can use it.
+            </dd>
+          </div>
+          <div class="rounded-[20px] bg-lilac px-7 py-[22px]">
+            <dt class="font-bold">
+              How do I stop group chats from overwhelming me?
+            </dt>
+            <dd class="font-medium">
+              Mute the group, pin the messages you need, and choose to only
+              get pinged when someone mentions you.
+            </dd>
+          </div>
+          <div class="rounded-[20px] bg-lilac px-7 py-[22px]">
+            <dt class="font-bold">Can I use Calm Chat on my laptop?</dt>
+            <dd class="font-medium">
+              Yes. Calm Chat works on iPhone, Android and the web, and your
+              chats sync between them.
+            </dd>
+          </div>
+          <div class="rounded-[20px] bg-lilac px-7 py-[22px]">
+            <dt class="font-bold">Is Calm Chat free?</dt>
+            <dd class="font-medium">
+              Yes. Calm Chat is free to download, and every accessibility
+              feature is included for everyone.
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   </main>
- 
+
+  <!-- Footer -->
+  <footer class="bg-accent-2 text-on-accent">
+    <div
+      class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16 md:flex-row md:items-start md:justify-between md:px-16"
+    >
+      <div class="flex flex-col gap-2">
+        <p class="text-h5 font-semibold">Calm Chat</p>
+        <p class="text-small">© 2026 Calm Chat</p>
+      </div>
+      <nav aria-labelledby="footer-product">
+        <h2 id="footer-product" class="leading-normal font-bold">Product</h2>
+        <ul class="leading-normal">
+          <li><a href="#features" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Features</a></li>
+          <li><a href="how-it-works.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">How it works</a></li>
+          <li><a href="#download" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Download</a></li>
+          <li><a href="process.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Process</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-support">
+        <h2 id="footer-support" class="leading-normal font-bold">Support</h2>
+        <ul class="leading-normal">
+          <li><a href="#faq" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Help centre</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Accessibility</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Contact us</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="leading-normal font-bold">Legal</h2>
+        <ul class="leading-normal">
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Privacy policy</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Terms of use</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
   <script src="assets/theme.js"></script>
 </body>
 </html>
