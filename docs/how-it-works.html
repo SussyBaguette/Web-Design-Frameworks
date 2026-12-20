@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How it works – Calm Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("theme") || "light";
+    } catch (error) {}
+    document.documentElement.dataset.theme = savedTheme;
+  </script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="bg-background font-sans text-p text-text selection:bg-highlight selection:text-text">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-accent focus:px-6 focus:py-3 focus:text-on-accent">
+    Skip to content
+  </a>
+
+  <!-- Nav bar -->
+  <header class="sticky top-0 z-10 bg-background">
+    <nav aria-label="Main" class="flex items-center justify-between gap-4 px-4 py-4 md:px-16">
+
+      <!-- Logo -->
+      <a href="index.html" class="rounded-sm text-h5 font-semibold text-text no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text">
+        Calm Chat
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="index.html#features" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+        <li><a href="how-it-works.html" aria-current="page" class="block rounded-md px-1 py-3 text-label font-medium text-text underline decoration-2 underline-offset-8 hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+        <li><a href="index.html#accessibility" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+        <li><a href="index.html#faq" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+        <li><a href="process.html" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
+        <li>
+          <button type="button" data-theme-toggle aria-pressed="false"
+            class="cursor-pointer rounded-md px-1 py-3 text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+            Dark mode
+          </button>
+        </li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <!-- Download button -->
+        <a href="index.html#download"
+          class="inline-block rounded-lg bg-accent px-6 py-3 text-label font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">
+          Download
+        </a>
+
+        <!-- Mobile menu -->
+        <details class="relative md:hidden">
+          <summary class="flex size-12 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-text [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+          </summary>
+          <ul class="absolute right-0 mt-2 flex w-56 flex-col rounded-xl border border-border bg-background p-2">
+            <li><a href="index.html#features" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+            <li><a href="how-it-works.html" aria-current="page" class="block rounded-md px-4 py-3 text-label font-semibold text-text underline decoration-2 underline-offset-4 hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+            <li><a href="index.html#accessibility" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+            <li><a href="index.html#faq" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+            <li><a href="process.html" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
+            <li>
+              <button type="button" data-theme-toggle aria-pressed="false"
+                class="w-full cursor-pointer rounded-md px-4 py-3 text-left text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+                Dark mode
+              </button>
+            </li>
+          </ul>
+        </details>
+      </div>
+
+    </nav>
+  </header>
+
+  <main id="main" class="mx-auto flex max-w-[1920px] flex-col gap-12 px-4 py-12 md:px-12 xl:px-24 xl:py-24">
+
+    <!-- Header -->
+    <div class="flex flex-col items-start gap-6">
+      <p class="text-label leading-[1.4] font-medium text-accent">HOW IT WORKS</p>
+      <h1 class="max-w-[1400px] text-h1 leading-[1.15] font-bold">Calm Chat in four steps</h1>
+      <p class="max-w-[1100px] text-h6 font-medium">
+        From opening the app to setting a reminder. Every step is a real screen from my Figma prototype.
+      </p>
+    </div>
+
+    <!-- Step 1 · Homepage -->
+    <section aria-labelledby="step-1" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-tint p-6 md:p-12 lg:flex-row lg:items-center lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">Step 1</p>
+        <h2 id="step-1" class="text-h4 font-bold">Homepage</h2>
+        <p class="text-h6 font-semibold">The app opens on your chats, not the camera.</p>
+        <p class="text-h6 font-medium">Tap a notification and you land straight on your chats. There are no stories and no red number badges, just the latest message from each chat in plain words. Anything you pinned sits at the top.</p>
+      </div>
+      <div class="flex min-w-0 flex-1 justify-center lg:justify-start">
+        <img src="images/step-1-chats.png" width="390" height="844"
+          alt="The Chats screen: a search box, a pinned Class group message saying Lab moved to room B12, then recent chats from Class group, Mam and Gamesoc, with a Chats, Pinned and Settings tab bar"
+          class="h-auto w-[300px] max-w-full rounded-3xl border-2 border-border" />
+      </div>
+    </section>
+
+    <!-- Step 2 · Inside a chat -->
+    <section aria-labelledby="step-2" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-lilac p-6 md:p-12 lg:flex-row lg:items-center lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">Step 2</p>
+        <h2 id="step-2" class="text-h4 font-bold">Inside a chat</h2>
+        <p class="text-h6 font-semibold">Messages stay, and every button is labelled.</p>
+        <p class="text-h6 font-medium">Open a chat and a note at the top tells you messages stay unless you turn on disappearing messages. Under each message, buttons say what they do, like Pin message and Remind me.</p>
+      </div>
+      <div class="flex min-w-0 flex-1 justify-center lg:justify-start">
+        <img src="images/step-2-chat.png" width="390" height="844"
+          alt="Inside the Class group chat: a note saying messages stay, messages from Seán and Ciara, a Pin message button and a Remind me button"
+          class="h-auto w-[300px] max-w-full rounded-3xl border-2 border-border" />
+      </div>
+    </section>
+
+    <!-- Step 3 · Pinning a message -->
+    <section aria-labelledby="step-3" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-sage p-6 md:p-12 lg:flex-row lg:items-center lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">Step 3</p>
+        <h2 id="step-3" class="text-h4 font-bold">Pinning a message</h2>
+        <p class="text-h6 font-semibold">Keep important messages at the top.</p>
+        <p class="text-h6 font-medium">Tap Pin message and a line at the top confirms it: Pinned. Find it any time under Pinned. If you pinned the wrong thing, Undo pin fixes it in one tap.</p>
+      </div>
+      <div class="flex min-w-0 flex-1 justify-center lg:justify-start">
+        <img src="images/step-3-pinned.png" width="390" height="844"
+          alt="The Class group chat after pinning: a tick with Pinned. Find it any time under Pinned, Ciara's message marked as pinned, and an Undo pin button"
+          class="h-auto w-[300px] max-w-full rounded-3xl border-2 border-border" />
+      </div>
+    </section>
+
+    <!-- Step 4 · Setting a reminder -->
+    <section aria-labelledby="step-4" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-tint p-6 md:p-12 lg:flex-row lg:items-center lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">Step 4</p>
+        <h2 id="step-4" class="text-h4 font-bold">Setting a reminder</h2>
+        <p class="text-h6 font-semibold">A gentle nudge to reply later.</p>
+        <p class="text-h6 font-medium">Tap Remind me and pick a time. A confirmation says exactly what was set and when, so you don't have to check. Undo reminder takes it back in one tap.</p>
+      </div>
+      <div class="flex min-w-0 flex-1 justify-center lg:justify-start">
+        <img src="images/step-4-reminder.png" width="390" height="844"
+          alt="The Class group chat after setting a reminder: a tick with Reminder set for tomorrow at 09:30, Ciara's message marked with a reminder, and an Undo reminder button"
+          class="h-auto w-[300px] max-w-full rounded-3xl border-2 border-border" />
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-accent-2 text-on-accent">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16 md:flex-row md:items-start md:justify-between md:px-16">
+      <div class="flex flex-col gap-2">
+        <p class="text-h5 font-semibold">Calm Chat</p>
+        <p class="text-small">© 2026 Calm Chat</p>
+      </div>
+      <nav aria-labelledby="footer-product">
+        <h2 id="footer-product" class="leading-normal font-bold">Product</h2>
+        <ul class="leading-normal">
+          <li><a href="index.html#features" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Features</a></li>
+          <li><a href="how-it-works.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">How it works</a></li>
+          <li><a href="index.html#download" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Download</a></li>
+          <li><a href="process.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Process</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-support">
+        <h2 id="footer-support" class="leading-normal font-bold">Support</h2>
+        <ul class="leading-normal">
+          <li><a href="index.html#faq" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Help centre</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Accessibility</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Contact us</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="leading-normal font-bold">Legal</h2>
+        <ul class="leading-normal">
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Privacy policy</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Terms of use</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+</body>
+</html>
