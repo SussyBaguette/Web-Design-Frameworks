@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process – From college support site to Calm Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem("theme") || "light";
+    } catch (error) {}
+    document.documentElement.dataset.theme = savedTheme;
+  </script>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="bg-background font-sans text-p text-text selection:bg-highlight selection:text-text">
+
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-20 focus:rounded-lg focus:bg-accent focus:px-6 focus:py-3 focus:text-on-accent">
+    Skip to content
+  </a>
+
+  <!-- Nav bar (same as index.html, with Process as the current page) -->
+  <header class="sticky top-0 z-10 bg-background">
+    <nav aria-label="Main" class="flex items-center justify-between gap-4 px-4 py-4 md:px-16">
+
+      <a href="index.html" class="rounded-sm text-h5 font-semibold text-text no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text">
+        Calm Chat
+      </a>
+
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="index.html#features" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+        <li><a href="how-it-works.html" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+        <li><a href="index.html#accessibility" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+        <li><a href="index.html#faq" class="block rounded-md px-1 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+        <li><a href="process.html" aria-current="page" class="block rounded-md px-1 py-3 text-label font-medium text-text underline decoration-2 underline-offset-8 hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
+        <li>
+          <button type="button" data-theme-toggle aria-pressed="false"
+            class="cursor-pointer rounded-md px-1 py-3 text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+            Dark mode
+          </button>
+        </li>
+      </ul>
+
+      <div class="flex items-center gap-2">
+        <a href="index.html#download"
+          class="inline-block rounded-lg bg-accent px-6 py-3 text-label font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">
+          Download
+        </a>
+
+        <details class="relative md:hidden">
+          <summary class="flex size-12 cursor-pointer list-none flex-col items-center justify-center gap-1.5 rounded-lg focus-visible:outline-2 focus-visible:outline-text [&::-webkit-details-marker]:hidden" aria-label="Menu">
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+            <span class="block h-0.5 w-6 bg-text"></span>
+          </summary>
+          <ul class="absolute right-0 mt-2 flex w-56 flex-col rounded-xl border border-border bg-background p-2">
+            <li><a href="index.html#features" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Features</a></li>
+            <li><a href="how-it-works.html" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">How it works</a></li>
+            <li><a href="index.html#accessibility" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Accessibility</a></li>
+            <li><a href="index.html#faq" class="block rounded-md px-4 py-3 text-label font-medium text-text no-underline hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Help</a></li>
+            <li><a href="process.html" aria-current="page" class="block rounded-md px-4 py-3 text-label font-semibold text-text underline decoration-2 underline-offset-4 hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">Process</a></li>
+            <li>
+              <button type="button" data-theme-toggle aria-pressed="false"
+                class="w-full cursor-pointer rounded-md px-4 py-3 text-left text-label font-medium text-text hover:bg-highlight hover:text-accent-2 focus-visible:outline-2 focus-visible:outline-text">
+                Dark mode
+              </button>
+            </li>
+          </ul>
+        </details>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- Figma: "Process mood board". One column of rounded stage cards.
+       Each card: text on the left (520px), pictures on the right.
+       Cards stack (text above pictures) below the lg breakpoint. -->
+  <main id="main" class="mx-auto flex max-w-[1920px] flex-col gap-12 px-4 py-12 md:px-12 xl:px-24 xl:py-24">
+
+    <!-- Header -->
+    <div class="flex flex-col items-start gap-6">
+      <p class="text-label leading-[1.4] font-medium text-accent">PROCESS</p>
+      <h1 class="max-w-[1400px] text-h1 leading-[1.15] font-bold">From college support site to Calm Chat</h1>
+      <p class="max-w-[1100px] text-h6 font-medium">
+        How my design changed from the first idea to the built site, and why. Evidence IDs (C004, I004…) link back to my evidence log.
+      </p>
+    </div>
+
+    <!-- 01 · Changing direction -->
+    <section aria-labelledby="stage-1" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-tint p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">01 · Week 2</p>
+        <h2 id="stage-1" class="text-h4 font-bold">Changing direction</h2>
+        <p class="text-h6 font-medium">
+          I started out designing a college support site, but switched to a calmer messaging app for neurodivergent people. When I asked people in Gamesoc with ADHD and autism which apps annoyed them most, messaging apps kept coming up: messages disappearing, opening on the camera, busy screens full of stories, too many notifications, streak pressure and unlabelled icons. My interview backed this up: my participant had stopped using ADHD apps because they were too complicated (I004).
+        </p>
+      </div>
+      <ul aria-label="What annoyed people" class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Messages disappearing</li>
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Opens on the camera</li>
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Busy screens full of stories</li>
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Too many notifications</li>
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Streak pressure</li>
+        <li class="rounded-full bg-background px-5 py-3 text-h6 leading-normal font-medium">Unlabelled icons</li>
+      </ul>
+    </section>
+
+    <!-- 02 · Studying the apps people already use -->
+    <section aria-labelledby="stage-2" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-lilac p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">02 · Week 7</p>
+        <h2 id="stage-2" class="text-h4 font-bold">Studying the apps people already use</h2>
+        <p class="text-h6 font-medium">
+          I compared Snapchat, WhatsApp, Discord, Instagram and Telegram: layout, colours, buttons and labels, old messages, and notifications. For each one I noted what I would use or avoid in my app, and why.
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+        <figure class="flex w-[328px] max-w-full gap-[6.4px] overflow-hidden rounded-[9.6px] border-[1.6px] border-dashed border-[#bfd6eb] bg-[#edf0f5] p-[4.8px]">
+          <figcaption class="sr-only">Three Snapchat screenshots</figcaption>
+          <img src="images/snapchat-1.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/snapchat-2.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/snapchat-3.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+        </figure>
+        <figure class="flex w-[328px] max-w-full gap-[6.4px] overflow-hidden rounded-[9.6px] border-[1.6px] border-dashed border-[#bfd6eb] bg-[#edf0f5] p-[4.8px]">
+          <figcaption class="sr-only">Two WhatsApp screenshots</figcaption>
+          <img src="images/whatsapp-1.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/whatsapp-2.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+        </figure>
+        <figure class="flex w-[328px] max-w-full gap-[6.4px] overflow-hidden rounded-[9.6px] border-[1.6px] border-dashed border-[#bfd6eb] bg-[#edf0f5] p-[4.8px]">
+          <figcaption class="sr-only">Two Discord screenshots</figcaption>
+          <img src="images/discord-1.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/discord-2.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+        </figure>
+        <figure class="flex w-[328px] max-w-full gap-[6.4px] overflow-hidden rounded-[9.6px] border-[1.6px] border-dashed border-[#bfd6eb] bg-[#edf0f5] p-[4.8px]">
+          <figcaption class="sr-only">Three Instagram screenshots</figcaption>
+          <img src="images/instagram-1.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/instagram-2.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/instagram-3.jpg" alt="" class="aspect-[99.733/216.621] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+        </figure>
+        <figure class="flex w-[328px] max-w-full gap-[6.4px] overflow-hidden rounded-[9.6px] border-[1.6px] border-dashed border-[#bfd6eb] bg-[#edf0f5] p-[4.8px]">
+          <figcaption class="sr-only">Two Telegram screenshots</figcaption>
+          <img src="images/telegram-1.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+          <img src="images/telegram-2.jpg" alt="" class="aspect-[152.8/331.883] min-w-0 flex-1 rounded-[6.4px] object-cover" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 03 · A calm palette -->
+    <section aria-labelledby="stage-3" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-sage p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">03 · Colour</p>
+        <h2 id="stage-3" class="text-h4 font-bold">A calm palette</h2>
+        <p class="text-h6 font-medium">
+          I chose soft blues because busy, loud pages make things harder for autistic users, so I wanted the page to feel calm (C004). Navy is my only text colour, and the light colours are only used as backgrounds behind it. That way the text stays easy to read for people with low vision while the colours stay soft (C0012).
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+        <img src="images/palette-moodboard.jpg" width="300" height="533"
+          alt="Palette mood board: Powder Blue #BFD7EA, Sky Blue #82B8D9, Cloud White #F7F9FC, Lavender #B9A7D8 and Navy #263B5E, over a photo of soft white flowers"
+          class="h-auto w-[300px] max-w-full rounded-xl" />
+      </div>
+    </section>
+
+    <!-- 04 · Why is my app better? -->
+    <section aria-labelledby="stage-4" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-tint p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">04 · Early ideas</p>
+        <h2 id="stage-4" class="text-h4 font-bold">Why is my app better?</h2>
+        <p class="text-h6 font-medium">
+          I compared my idea against Snapchat: Calm Chat opens on your chats, messages stay until you delete them, there are no stories or streaks, and every icon has a text label (C009, C0011).
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+
+        <!-- Early card 1 -->
+        <div class="flex min-h-[242px] w-[500px] max-w-full flex-col items-start gap-[19.248px] rounded-[13.876px] border-[2.686px] border-border bg-surface pt-[22.381px] pr-[35.81px] pb-[40px] pl-[25.515px]">
+          <p class="rounded-[13.876px] border-[1.343px] border-[#c8a9ff] bg-highlight p-[4.476px] text-[11.191px] font-bold text-background">Snapchat Application</p>
+          <div class="flex flex-col gap-[5.372px]">
+            <h3 class="text-[17.484px] font-bold">Why is my app is better?</h3>
+            <p class="text-[13.988px]">It opens on your chats, keeps your messages and labels every button, so there's less to figure out.</p>
+          </div>
+        </div>
+
+        <!-- Early card 2 -->
+        <div class="flex w-[500px] max-w-full flex-col items-start gap-[8.953px] rounded-[13.876px] border-[2.686px] border-border bg-background p-[10.743px]">
+          <p class="rounded-full bg-highlight px-[7.162px] py-[3.581px] text-[8.953px] font-semibold">VS Snapchat</p>
+          <h3 class="text-[17.484px] font-bold">Why is my app better?</h3>
+          <ul class="text-[13.988px] leading-[1.5]">
+            <li>• Opens on your chats, not the camera</li>
+            <li>• Messages stay until you delete them</li>
+            <li>• No stories, streaks or pressure to keep up</li>
+            <li>• Every icon has a text label (C009, C0011)</li>
+          </ul>
+          <p class="text-[8.953px] leading-[1.4]">From my Week 2 Gamesoc research and my interview (I004)</p>
+        </div>
+
+        <!-- Early card 3 -->
+        <div class="flex w-[500px] max-w-full flex-col items-start gap-[10.743px] rounded-[13.876px] border-[2.686px] border-border bg-background p-[10.743px]">
+          <p class="rounded-full bg-highlight px-[7.162px] py-[3.581px] text-[8.953px] font-semibold">vs Snapchat</p>
+          <h3 class="text-[17.484px] font-bold">Calmer than Snapchat?</h3>
+          <div class="flex w-full gap-[8.953px]">
+            <div class="flex min-w-0 flex-1 flex-col gap-[8.953px] rounded-[8.953px] border-[1.343px] border-border bg-white p-[10.743px] text-[#263b5e]">
+              <h4 class="text-[13.988px] font-semibold">Snapchat</h4>
+              <ul class="flex flex-col gap-[8.953px] text-[11.191px] leading-[1.4]">
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-camera.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Opens on the camera</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-clock.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Messages disappear</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-flame.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Streak pressure</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-help.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Unlabelled icons</li>
+              </ul>
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col gap-[8.953px] rounded-[8.953px] border-[1.343px] border-border bg-border p-[10.743px] text-[#263b5e]">
+              <h4 class="text-[13.988px] font-semibold">My app</h4>
+              <ul class="flex flex-col gap-[8.953px] text-[11.191px] leading-[1.4]">
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-chat.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Opens on your chats</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-pin.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Messages stay saved</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-check.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />No streaks or stories</li>
+                <li class="flex items-center gap-[5.372px]"><img src="images/icon-tag.svg" alt="" width="12.5336" height="12.5336" class="shrink-0" />Every icon is labelled</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-[8.953px] leading-[1.4]">From my Week 2 Gamesoc research, my interview (I004) and C009, C0011</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Fixing the border colour -->
+    <section aria-labelledby="stage-5" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-lilac p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">05 · Contrast check</p>
+        <h2 id="stage-5" class="text-h4 font-bold">Fixing the border colour</h2>
+        <p class="text-h6 font-medium">
+          Checking contrast showed my first border (Powder Blue, #BFD7EA) was only 1.41:1 against the background. Darkening it to #5A7599 brought it to 4.49:1. I measured that rather than guessed.
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6 leading-normal">
+        <div class="flex w-[480px] max-w-full flex-col items-start gap-2 rounded-xl border-3 border-[#bfd7ea] bg-background p-8">
+          <p class="text-label leading-normal font-medium">Before: #BFD7EA</p>
+          <p class="text-5xl leading-normal font-bold">1.41:1</p>
+        </div>
+        <div class="flex w-[480px] max-w-full flex-col items-start gap-2 rounded-xl border-3 border-border bg-background p-8">
+          <p class="text-label leading-normal font-medium">After: #5A7599</p>
+          <p class="text-5xl leading-normal font-bold">4.49:1</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · First homepage → final homepage -->
+    <section aria-labelledby="stage-6" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-sage p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">06 · Weeks 8–10</p>
+        <h2 id="stage-6" class="text-h4 font-bold">First homepage → final homepage</h2>
+        <p class="text-h6 font-medium">
+          My first homepage had a placeholder image and simple cards. The final version adds a real hero photo, a preview of the app's chat list, testimonials, example outcomes and an FAQ, all using the same colour, type and spacing variables.
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+
+        <!-- First homepage (Weeks 8–10 version) -->
+        <img src="images/first-homepage.png" width="500" height="560"
+          alt="First homepage: a menu with Stories in it, the heading Messaging that doesn't overwhelm, Download free and See how it works buttons, a tall App home page placeholder, and three cards with blank image areas"
+          class="aspect-[500/560] w-[500px] max-w-full rounded-xl object-cover object-top" />
+
+        <!-- Final homepage: the real index.html, shown at 500px wide (1280px ÷ 2.56) -->
+        <div data-preview="1280" class="relative aspect-[500/560] w-[500px] max-w-full overflow-hidden rounded-xl">
+          <iframe src="index.html?theme=light" title="Final Calm Chat homepage" scrolling="no" tabindex="-1" inert
+            class="absolute top-0 left-0 h-[1434px] w-[1280px] origin-top-left border-0" style="transform: scale(0.390625)"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Testing and heuristics (text only) -->
+    <section aria-labelledby="stage-7" class="flex flex-col items-start gap-4 overflow-hidden rounded-3xl bg-tint p-6 md:p-12">
+      <p class="rounded-full bg-background px-3 py-1 text-small">07 · Week 11</p>
+      <h2 id="stage-7" class="text-h4 font-bold">Testing and heuristics</h2>
+      <p class="max-w-[1100px] text-h6 font-medium">
+        I tested the prototype with three students (P1, P2, P3) and checked it against the heuristics. That found problems I had missed: no selected tab, no confirmation after setting a reminder, inconsistent back labels, and a typed time field that caused my own error screen. Next, I would use a time picker from the start and test with more neurodivergent people.
+      </p>
+    </section>
+
+    <!-- 08 · Dark mode and the built site -->
+    <section aria-labelledby="stage-8" class="flex flex-col gap-8 overflow-hidden rounded-3xl bg-lilac p-6 md:p-12 lg:flex-row lg:gap-12">
+      <div class="flex flex-col items-start gap-4 lg:w-[520px] lg:shrink-0">
+        <p class="rounded-full bg-background px-3 py-1 text-small">08 · Week 12</p>
+        <h2 id="stage-8" class="text-h4 font-bold">Dark mode and the built site</h2>
+        <p class="text-h6 font-medium">
+          Dark mode uses the Dark values of the same colour variables, so the Figma file and the website stay in sync. Soft backgrounds with strong text in both modes, which I would still want users to confirm (C0012 to C0014).
+        </p>
+      </div>
+      <div class="flex min-w-0 flex-1 flex-wrap content-start items-start gap-6">
+        <div data-preview="1280" class="relative aspect-[500/1100] w-[500px] max-w-full overflow-hidden rounded-xl">
+          <iframe src="index.html?theme=light" title="Calm Chat homepage in light mode" scrolling="no" tabindex="-1" inert
+            class="absolute top-0 left-0 h-[2816px] w-[1280px] origin-top-left border-0" style="transform: scale(0.390625)"></iframe>
+        </div>
+        <div data-preview="1280" class="relative aspect-[500/1100] w-[500px] max-w-full overflow-hidden rounded-xl">
+          <iframe src="index.html?theme=dark" title="Calm Chat homepage in dark mode" scrolling="no" tabindex="-1" inert
+            class="absolute top-0 left-0 h-[2816px] w-[1280px] origin-top-left border-0" style="transform: scale(0.390625)"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Links -->
+    <section aria-labelledby="links-heading" class="flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-tint p-6 md:p-12">
+      <h2 id="links-heading" class="text-h4 font-bold">See the full project</h2>
+      <ul class="flex flex-col gap-6 sm:flex-row sm:flex-wrap">
+        <li><a href="https://www.figma.com/board/b0WofmScBktgkp5mXGEEKi/Calm-Chat---IXDUX-Case-Study-Board?node-id=2992-726&amp;t=vkefWkcZtPtyGA00-0" class="inline-block rounded-lg bg-accent px-6 py-3 text-label leading-[1.4] font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">UX case study board (FigJam) →</a></li>
+        <li><a href="https://www.figma.com/design/rl5lqBykZ1AOOBqE25o9lQ/Calm-Chat---Prototype-and-Design-System?node-id=0-1&amp;p=f&amp;t=geurubViSetuFR6C-0" class="inline-block rounded-lg bg-accent px-6 py-3 text-label leading-[1.4] font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">Figma file →</a></li>
+        <li><a href="https://github.com/SussyBaguette/Web-Design-Frameworks" class="inline-block rounded-lg bg-accent px-6 py-3 text-label leading-[1.4] font-medium text-on-accent no-underline hover:bg-accent-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-text">Code on GitHub →</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-accent-2 text-on-accent">
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-16 md:flex-row md:items-start md:justify-between md:px-16">
+      <div class="flex flex-col gap-2">
+        <p class="text-h5 font-semibold">Calm Chat</p>
+        <p class="text-small">© 2026 Calm Chat</p>
+      </div>
+      <nav aria-labelledby="footer-product">
+        <h2 id="footer-product" class="leading-normal font-bold">Product</h2>
+        <ul class="leading-normal">
+          <li><a href="index.html#features" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Features</a></li>
+          <li><a href="how-it-works.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">How it works</a></li>
+          <li><a href="index.html#download" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Download</a></li>
+          <li><a href="process.html" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Process</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-support">
+        <h2 id="footer-support" class="leading-normal font-bold">Support</h2>
+        <ul class="leading-normal">
+          <li><a href="index.html#faq" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Help centre</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Accessibility</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Contact us</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="leading-normal font-bold">Legal</h2>
+        <ul class="leading-normal">
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Privacy policy</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Terms of use</a></li>
+          <li><a href="#" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">Cookies</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/theme.js"></script>
+  <script src="assets/preview.js"></script>
+</body>
+</html>
